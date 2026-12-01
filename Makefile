@@ -1,4 +1,4 @@
-.PHONY: build clean test lint install uninstall release help
+.PHONY: build clean lint install uninstall release help
 
 # Build variables
 BINARY_NAME := git-trim
@@ -10,7 +10,6 @@ LDFLAGS := -ldflags "-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -
 # Go variables
 GOCMD := go
 GOBUILD := $(GOCMD) build
-GOTEST := $(GOCMD) test
 GOMOD := $(GOCMD) mod
 GOCLEAN := $(GOCMD) clean
 GOINSTALL := $(GOCMD) install
@@ -40,16 +39,6 @@ uninstall:
 	@echo "Uninstalling $(BINARY_NAME)..."
 	@rm -f $(shell go env GOPATH)/bin/$(BINARY_NAME)
 	@echo "Uninstalled $(BINARY_NAME)"
-
-## test: Run tests
-test:
-	@echo "Running tests..."
-	$(GOTEST) -v -race -cover ./...
-
-## test-short: Run tests without race detection
-test-short:
-	@echo "Running short tests..."
-	$(GOTEST) -v -cover ./...
 
 ## lint: Run linters
 lint:

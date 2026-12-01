@@ -8,14 +8,6 @@
 *.dylib
 git-trim
 
-# Test binary
-*.test
-
-# Output of the go coverage tool
-*.out
-coverage.html
-coverage.txt
-
 # Dependency directories
 vendor/
 

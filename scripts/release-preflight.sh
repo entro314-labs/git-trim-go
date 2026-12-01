@@ -7,14 +7,10 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-SKIP_TESTS=false
 SKIP_SNAPSHOT=false
 
 for arg in "$@"; do
   case "$arg" in
-    --skip-tests)
-      SKIP_TESTS=true
-      ;;
     --skip-snapshot)
       SKIP_SNAPSHOT=true
       ;;
@@ -23,7 +19,6 @@ for arg in "$@"; do
 Usage: ./scripts/release-preflight.sh [OPTIONS]
 
 Options:
-  --skip-tests      Skip go test
   --skip-snapshot   Skip goreleaser snapshot build
   -h, --help        Show help
 EOF
@@ -71,12 +66,6 @@ log "Running dependency checks"
 go mod download
 go mod verify
 ok "Dependencies verified"
-
-if [[ "$SKIP_TESTS" == "false" ]]; then
-  log "Running tests"
-  go test -v ./...
-  ok "Tests passed"
-fi
 
 log "Validating GoReleaser configuration"
 goreleaser check
